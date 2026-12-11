@@ -1,0 +1,33 @@
+=== PÁGINA 1 ===
+RELATÓRIO FINANCEIRO E OPERACIONAL — 3º TRIMESTRE DE 2026 (Q3 2026)
+Diretoria de Finanças e Relações com Investidores | Documento Confidencial — Uso Executivo
+
+1. DESTAQUES EXECUTIVOS DO TRIMESTRE
+No Q3 2026, a companhia manteve trajetória acelerada de crescimento sustentável com forte disciplina de margem operacional:
+- Receita Recorrente Anualizada (ARR): R$ 14,8 milhões (+42% na comparação anual YoY).
+- Receita Líquida do Trimestre: R$ 3,65 milhões (+11,2% vs Q2 2026).
+- Margem Bruta SaaS: 81,4% (ganho de +2,1 p.p. impulsionado pela arquitetura de IA Híbrida que reduziu custos de inferência em nuvem em 38%).
+- EBITDA Ajustado: R$ 1,04 milhão, representando margem EBITDA de 28,5%.
+
+=== PÁGINA 2 ===
+2. MÉTRICAS DE CLIENTES, RETENÇÃO E EXPANSÃO
+2.1. Base de Clientes Corporativos Ativos: 118 empresas (+14 novos contratos Enterprise fechados no trimestre).
+2.2. Ticket Médio Mensal (ARPA): R$ 10.450,00 (+9,4% YoY devido à adoção do módulo de RAG Documental).
+2.3. Retenção Líquida de Receita (NDR / Net Dollar Retention): 116,8%, refletindo forte expansão (upsell) na base instalada.
+2.4. Churn Bruto de Receita: 1,1% ao mês; Churn Líquido de Receita: -2,4% (negativo, indicando que a expansão superou amplamente os cancelamentos).
+2.5. CAC Payback médio: 8,2 meses, com relação LTV/CAC de 6,4x.
+
+=== PÁGINA 3 ===
+3. INVESTIMENTOS EM ENGENHARIA, IA E INFRAESTRUTURA
+3.1. No acumulado de 2026 (9M26), foram investidos R$ 2,1 milhões em Pesquisa & Desenvolvimento (P&D), com foco em sistemas RAG de baixa latência, indexação vetorial local e automação de workflows corporativos.
+3.2. A migração de consultas de rotina para roteamento híbrido (Gemini Flash + fallback local via Ollama) gerou economia direta de R$ 47.000 por mês em custos de API de nuvem, mantendo tempo médio de resposta abaixo de 1,4 segundo.
+3.3. A equipe de Engenharia cresceu de 18 para 24 especialistas, com foco em Engenharia de IA, Python/FastAPI e Segurança de Dados.
+
+=== PÁGINA 4 ===
+4. POSIÇÃO DE CAIXA E PROJEÇÕES PARA Q4 2026 (GUIDANCE)
+4.1. Posição de Caixa e Equivalentes em 30/09/2026: R$ 8,9 milhões, sem dívida bancária onerosa (dívida líquida negativa).
+4.2. Geração de Caixa Operacional Livre (FCF) no Q3: R$ 890 mil.
+4.3. Projeções (Guidance) para fechamento do Q4 2026:
+- ARR alvo: entre R$ 16,5 milhões e R$ 17,2 milhões.
+- Margem EBITDA alvo: entre 29% e 31%.
+- Lançamento comercial previsto para Novembro/2026: conector nativo para ERP SAP/TOTVS e auditoria automatizada de contratos jurídicos em lote.

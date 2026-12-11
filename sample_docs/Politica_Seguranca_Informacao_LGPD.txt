@@ -1,0 +1,30 @@
+=== PÁGINA 1 ===
+POLÍTICA CORPORATIVA DE SEGURANÇA DA INFORMAÇÃO E CONFORMIDADE LGPD
+Código: POL-SEC-2026-v3.2 | Aprovação: Comitê Executivo de Governança e Riscos
+Aplicabilidade: Todos os colaboradores, prestadores de serviço, estagiários e sistemas integrados.
+
+1. PRINCÍPIOS E CLASSIFICAÇÃO DA INFORMAÇÃO
+Toda informação produzida ou custodiada pela companhia deve ser classificada em quatro níveis obrigatórios:
+- PÚBLICA: materiais institucionais e comunicados de imprensa.
+- INTERNA: manuais operacionais, comunicados de RH e atas de rotina.
+- CONFIDENCIAL: contratos comerciais, folhas de pagamento, códigos-fonte proprietários e dados pessoais de clientes.
+- RESTRITA (CRÍTICA): chaves criptográficas, credenciais de produção, segredos industriais e relatórios financeiros pré-divulgação.
+
+=== PÁGINA 2 ===
+2. CONTROLE DE ACESSO E AUTENTICAÇÃO
+2.1. O acesso a sistemas corporativos segue estritamente o Princípio do Menor Privilégio (Least Privilege) e revisão trimestral de permissões.
+2.2. A Autenticação Multifator (MFA) via aplicativo autenticador ou chave física FIDO2 é obrigatória para 100% dos colaboradores em e-mail, VPN, repositórios Git, nuvem e sistemas de IA.
+2.3. Senhas de serviço ou contas compartilhadas são estritamente proibidas. Segredos e API Keys devem ser armazenados exclusivamente em cofres de segredos (Vault/KMS) e rotacionados a cada 90 dias.
+2.4. Sessões inativas em painéis administrativos devem expirar automaticamente após 15 minutos.
+
+=== PÁGINA 3 ===
+3. USO SEGURO DE INTELIGÊNCIA ARTIFICIAL GENERATIVA
+3.1. É proibido colar dados classificados como CONFIDENCIAIS ou RESTRITOS em ferramentas públicas de IA sem contrato corporativo de privacidade (Zero Data Retention).
+3.2. Para análise de contratos, balanços e documentos internos, os colaboradores devem utilizar exclusivamente plataformas homologadas com modo híbrido ou execução local (Ollama/modelos on-premise) quando operarem offline ou com dados altamente sensíveis.
+3.3. Todas as consultas realizadas no assistente corporativo devem manter rastreabilidade de fonte (documento e página) para auditoria jurídica e mitigação de alucinações.
+
+=== PÁGINA 4 ===
+4. RESPOSTA A INCIDENTES E RETENÇÃO DE LOGS
+4.1. Qualquer suspeita de vazamento de dados, phishing ou comprometimento de credenciais deve ser reportada ao CSIRT interno (seguranca@empresa.com.br) em no máximo 2 horas após a detecção.
+4.2. Em casos de incidente envolvendo dados pessoais sob a LGPD, o DPO deve conduzir a avaliação de risco e preparar a comunicação formal à ANPD e aos titulares afetados em até 24 horas (prazo interno de governança, mais rígido que o prazo legal de 3 dias úteis).
+4.3. Logs de auditoria de acesso, autenticações e consultas em bases documentais devem ser armazenados de forma imutável pelo período mínimo de 5 (cinco) anos.

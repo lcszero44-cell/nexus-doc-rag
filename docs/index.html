@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Doc RAG — Assistente Inteligente de Documentos Corporativos</title>
+  <meta name="description" content="Assistente Inteligente de Documentos Corporativos com RAG Híbrido (Gemini Flash + Ollama Local) e Citações Clicáveis da Página Exata." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- PDF.js CDN for client-side PDF parsing in GitHub Pages Web Mode -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+</head>
+<body>
+  <!-- Executive Top Navigation -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">NX</div>
+      <div class="brand-title">
+        <strong>Nexus Doc RAG</strong>
+        <span>Assistente Corporativo de Documentos · IA Híbrida</span>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <div class="status-pill" id="engineStatusPill" title="Motor de execução ativo">
+        <span class="status-dot demo" id="engineStatusDot"></span>
+        <span id="engineStatusText">Detectando motor RAG...</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn" id="openSettingsBtn" title="Configurar Chave API (BYOK) e IA Híbrida">
+        <span>🔑</span>
+        <span id="byokBtnLabel">API Key (BYOK)</span>
+      </button>
+      <button class="btn btn-icon" id="themeToggleBtn" title="Alternar tema Claro/Escuro" aria-label="Alternar tema">
+        🌓
+      </button>
+      <a class="btn" href="https://github.com/lcszero44-cell/nexus-doc-rag" target="_blank" rel="noopener noreferrer">
+        <span>💻</span>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- 3-Column Executive Workspace -->
+  <main class="workspace">
+    <!-- Left Sidebar: KPIs, Drag & Drop Upload, Document Library -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="section-label">
+          <span>Base Vetorial</span>
+          <span id="vectorEngineBadge">BM25 + Vetor</span>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <div class="kpi-value" id="statDocs">0</div>
+            <div class="kpi-label">Docs</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-value" id="statPages">0</div>
+            <div class="kpi-label">Páginas</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-value" id="statChunks">0</div>
+            <div class="kpi-label">Chunks</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-label"><span>Ingestão Rápida</span></div>
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Enviar documentos PDF ou TXT">
+          <div class="dropzone-icon">📄</div>
+          <strong>Arraste PDF ou TXT aqui</strong>
+          <span>ou clique para indexar na hora</span>
+          <input type="file" id="fileInput" accept=".pdf,.txt,.md,.csv" multiple hidden />
+        </div>
+      </div>
+
+      <div class="docs-list-wrap">
+        <div class="section-label">
+          <span>Documentos Indexados</span>
+          <button class="doc-action-btn" id="clearFilterBtn" style="display:none; color: var(--accent);">Todos</button>
+        </div>
+        <div id="docsList"></div>
+      </div>
+    </aside>
+
+    <!-- Center Stage: Conversational RAG Chat -->
+    <section class="chat-stage">
+      <div class="chat-messages" id="chatMessages">
+        <div class="welcome-card" id="welcomeCard">
+          <div class="welcome-badge">⚡ RAG Híbrido · Zero Alucinação · Citações Clicáveis</div>
+          <h1>Consulte contratos, políticas e relatórios em segundos.</h1>
+          <p>
+            O <strong>Nexus Doc RAG</strong> indexa seus documentos página por página e responde citando
+            exatamente o arquivo e a página da fonte. Três documentos corporativos já estão pré-carregados
+            para você testar agora — ou arraste seus próprios arquivos PDF/TXT.
+          </p>
+          <div class="suggestions-grid">
+            <button class="suggestion-chip" data-query="Qual é o SLA de disponibilidade, o tempo de resposta para incidentes P1 e a multa rescisória no contrato SaaS?">
+              📋 SLA, atendimento P1 e multa rescisória
+              <small>Contrato_SaaS_Enterprise_2026.pdf</small>
+            </button>
+            <button class="suggestion-chip" data-query="Qual o prazo de notificação à ANPD em incidentes LGPD e por quanto tempo os logs devem ser retidos?">
+              🛡️ Prazo LGPD/ANPD e retenção de logs
+              <small>Politica_Seguranca_Informacao_LGPD.pdf</small>
+            </button>
+            <button class="suggestion-chip" data-query="Qual foi o ARR, a margem EBITDA e a economia mensal com IA Híbrida no Q3 2026?">
+              📊 ARR, EBITDA e economia com IA Híbrida
+              <small>Relatorio_Financeiro_Q3_2026.pdf</small>
+            </button>
+            <button class="suggestion-chip" data-query="Quais são as regras sobre uso de IA generativa com dados confidenciais e se os documentos são usados para treinar modelos públicos?">
+              🔒 Governança de IA e privacidade de dados
+              <small>Busca cruzada em múltiplos documentos</small>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="composer-wrap">
+        <div class="filter-indicator" id="filterIndicator" style="display:none;">
+          <span id="filterIndicatorText"></span>
+          <button class="doc-action-btn" id="removeFilterInline" style="color: var(--accent);">Limpar filtro ✕</button>
+        </div>
+        <form class="composer-form" id="chatForm">
+          <textarea
+            id="questionInput"
+            rows="1"
+            placeholder="Faça uma pergunta sobre os documentos indexados... (Enter para enviar)"
+          ></textarea>
+          <button type="submit" class="btn btn-primary" id="sendBtn">
+            <span>Perguntar</span>
+            <span>↵</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Right Inspector: Exact Page Source Viewer -->
+    <aside class="inspector" id="inspectorPane">
+      <div class="inspector-header">
+        <h2>📑 Inspetor de Citação Exata</h2>
+        <button class="doc-action-btn" id="closeInspectorBtn" title="Fechar inspetor">✕</button>
+      </div>
+      <div class="inspector-body" id="inspectorBody">
+        <div class="inspector-empty">
+          <div class="inspector-empty-icon">🔍</div>
+          <strong>Auditoria em 1 Clique</strong>
+          <p>
+            Clique em qualquer citação <code>[Arquivo, Pág. X]</code> gerada nas respostas ou em um documento da
+            barra lateral para visualizar o texto original da página exata com o trecho destacado.
+          </p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- BYOK & Hybrid AI Modal -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">🔑 Configuração de IA Híbrida (BYOK)</h3>
+        <button class="doc-action-btn" id="closeSettingsBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="geminiKeyInput">Google Gemini API Key (Opcional — BYOK)</label>
+          <input
+            type="password"
+            id="geminiKeyInput"
+            placeholder="AIzaSy..."
+            autocomplete="off"
+          />
+          <p class="field-hint">
+            Sua chave fica salva <strong>exclusivamente no navegador</strong> (<code>localStorage</code>) e é enviada
+            diretamente à API oficial do Google Gemini (<code>gemini-2.5-flash</code>). Sem chave, o sistema opera
+            automaticamente em modo Ollama Local (no backend) ou RAG Semântico Extrativo (no GitHub Pages).
+          </p>
+        </div>
+
+        <div class="toggle-row" id="preferLocalRow">
+          <div>
+            <strong>Priorizar Ollama Local (Offline)</strong>
+            <div style="font-size:11px; color:var(--text-secondary);">
+              Ativo quando rodando o backend FastAPI local (qwen3.5:4b / llama3)
+            </div>
+          </div>
+          <input type="checkbox" id="preferLocalCheckbox" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" id="clearKeyBtn">Limpar Chave</button>
+        <button class="btn btn-primary" id="saveSettingsBtn">Salvar Configuração</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Scripts -->
+  <script src="./data/sample-docs.js"></script>
+  <script src="./rag-browser.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
